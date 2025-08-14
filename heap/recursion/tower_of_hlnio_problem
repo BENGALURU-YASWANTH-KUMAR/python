@@ -1,0 +1,11 @@
+def honio(n,source,destination,auxilary):
+    if n==1:
+        print(f"one pole : {source} to another pole : {destination}")
+    else:
+        honio(n-1,source,auxilary,destination)
+        print(f"one pole : {source} to another pole : {destination}")
+        honio(n-1,auxilary,destination,source)
+source="a"
+destination="c"
+auxilary="b"
+print(honio(2,source,destination,auxilary))

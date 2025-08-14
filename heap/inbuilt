@@ -1,0 +1,10 @@
+import heapq
+
+a = [22, 55, 77, 99, 1, 4, 7, 3, 2]
+heapq.heapify(a)
+print(a)
+k=3
+k_large=heapq.nlargest(k,a)
+print(k_large)
+k_small=heapq.nsmallest(k,a)
+print(k_small)

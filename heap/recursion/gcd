@@ -1,0 +1,10 @@
+def lcm(a,b):
+    return a*b//gcd(a,b)
+def gcd(a,b):
+    if a==0:
+        return b
+    return gcd(b%a,a)
+res=gcd(6,10)
+print(res)
+res1=lcm(6,10)
+print(res1)

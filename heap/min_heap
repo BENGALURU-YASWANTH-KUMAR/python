@@ -1,0 +1,31 @@
+a=list(map(int,input().split()))
+print(a)
+s=len(a)
+def min_heap(a,i,s):
+    largest=i
+    l,r=2*i+1,2*i+2
+    if l<s and a[l]<a[largest]:
+        largest=l
+    if r<s and a[r]<a[largest]:
+        largest=r
+    if largest!=i:
+        a[i],a[largest]=a[largest],a[i]
+        min_heap(a,largest,s)
+def build_min(a):
+    for i in range(len(a)//2-1,-1,-1):
+        min_heap(a,i,len(a))
+build_min(a)
+print(a)
+print(a[0])
+
+def extract_min(a,k):
+    build_min(a)
+    decending_order=[]
+    while k>0:
+        decending_order.append(a[0])
+        a[0]=a[-1]
+        a.pop()
+        min_heap(a,0,len(a))
+        k-=1
+    return decending_order
+print(extract_min(a,len(a)))
